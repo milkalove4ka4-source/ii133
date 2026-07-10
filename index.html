@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOTCH — цифровое агентство полного цикла</title>
+  <meta name="description" content="NOTCH — digital-агентство, которое проектирует сайты, приложения и бренды. Убираем лишнее, оставляем то, что работает.">
+  <meta name="keywords" content="цифровое агентство, веб-разработка, UX/UI дизайн, брендинг, мобильные приложения">
+  <meta name="author" content="NOTCH">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="NOTCH — цифровое агентство полного цикла">
+  <meta property="og:description" content="Проектируем сайты, приложения и бренды для компаний, которым важна каждая деталь.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Инлайн SVG-спрайт с иконками (переиспользуется по всему сайту) ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" fill="none"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></g></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="m3 13 9 5 9-5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6" fill="none"/></symbol>
+      <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="icon-brand" viewBox="0 0 24 24"><path d="M4 20V6a2 2 0 0 1 2-2h7l7 7v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><path d="M13 4v6h6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-growth" viewBox="0 0 24 24"><path d="M3 17 9 11l4 4 8-8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7h6v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-support" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v4a2 2 0 0 0 2 2h1v-7H4a8 8 0 0 1 16 0h-2v7h1a2 2 0 0 0 2-2v-4a9 9 0 0 0-9-9Z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="m3.5 6 8.5 7 8.5-7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.4 7-11.5A7 7 0 0 0 5 9.5C5 14.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.3" stroke="currentColor" stroke-width="1.6" fill="none"/></symbol>
+      <symbol id="icon-tg" viewBox="0 0 24 24"><path d="M21 4 2.5 11.3c-1 .4-1 1.8.1 2.1l4.6 1.5 1.8 5.6c.3 1 1.6 1.2 2.3.4l2.6-2.9 4.7 3.5c.9.6 2.1.1 2.3-.9L21 4Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/><path d="M8.2 14.9 18 7.5 9.9 16l-.2 3.4" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-behance" viewBox="0 0 24 24"><path d="M3 6h6.2c3.6 0 3.9 4.4.9 5.1 3.6.5 3.9 5.9-1 5.9H3V6Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/><path d="M14.5 9.5h6M14.2 14.5c.3 3 5 3 6 .6M14.2 13.2c0-2.8 2.2-3.7 3.3-3.7 2 0 3.4 1.3 3.4 3.9h-6.6Z" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-dribbble" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M4 9.5c5 1.6 10 1.2 14.8-1M3.4 15c6-1.6 11-.6 14.4 3.4M9 3.3c2.7 3.4 4.4 8 4.6 17" stroke="currentColor" stroke-width="1.2" fill="none"/></symbol>
+      <symbol id="icon-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-quote" viewBox="0 0 24 24"><path d="M9 6C5 7 3 10 3 13.5A3.5 3.5 0 1 0 6.5 17C6.5 12.5 8 9 11 7.5L9 6ZM19 6c-4 1-6 4-6 7.5a3.5 3.5 0 1 0 3.5 3.5c0-4.5 1.5-8 4.5-9.5L19 6Z" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ===== Прогресс-бар прокрутки ===== -->
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- ===== Шапка сайта ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="NOTCH — на главную">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <span class="logo__word">NOTCH</span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#advantages" class="nav__link">Преимущества</a>
+        <a href="#services" class="nav__link">Услуги</a>
+        <a href="#work" class="nav__link">Работы</a>
+        <a href="#about" class="nav__link">О нас</a>
+        <a href="#reviews" class="nav__link">Отзывы</a>
+        <a href="#contact" class="nav__link">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">
+          <svg class="icon icon--sun"><use href="#icon-sun"/></svg>
+          <svg class="icon icon--moon"><use href="#icon-moon"/></svg>
+        </button>
+        <a href="#contact" class="btn btn--primary btn--sm header__cta">Обсудить проект</a>
+        <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <svg class="icon"><use href="#icon-menu"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#advantages" class="mobile-nav__link">Преимущества</a>
+      <a href="#services" class="mobile-nav__link">Услуги</a>
+      <a href="#work" class="mobile-nav__link">Работы</a>
+      <a href="#about" class="mobile-nav__link">О нас</a>
+      <a href="#reviews" class="mobile-nav__link">Отзывы</a>
+      <a href="#contact" class="mobile-nav__link">Контакты</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <canvas id="heroGrid" class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="container hero__inner">
+        <div class="hero__content reveal">
+          <p class="eyebrow"><span class="eyebrow__dot"></span>Цифровое агентство полного цикла</p>
+          <h1 class="hero__title">
+            Отрезаем лишнее.<br>
+            Оставляем то, что <span class="highlight">цепляет</span>.
+          </h1>
+          <p class="hero__desc">
+            NOTCH проектирует сайты, приложения и бренды для компаний,
+            которым важна каждая деталь — от первого пикселя до релиза в проде.
+          </p>
+          <div class="hero__actions">
+            <a href="#contact" class="btn btn--primary">
+              Обсудить проект
+              <svg class="icon"><use href="#icon-arrow"/></svg>
+            </a>
+            <a href="#work" class="btn btn--ghost">Смотреть работы</a>
+          </div>
+          <div class="hero__stats">
+            <div class="hero__stat">
+              <span class="hero__stat-num" data-count="120">0</span><span class="hero__stat-suffix">+</span>
+              <span class="hero__stat-label">проектов</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-num" data-count="8">0</span>
+              <span class="hero__stat-label">лет на рынке</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-num" data-count="97">0</span><span class="hero__stat-suffix">%</span>
+              <span class="hero__stat-label">клиентов возвращаются</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span></span> Листайте вниз</div>
+    </section>
+
+    <!-- ===== ЛОГОТИПЫ КЛИЕНТОВ (marquee) ===== -->
+    <section class="clients" aria-label="Клиенты">
+      <div class="clients__track">
+        <div class="clients__group">
+          <span>FINTRA</span><span>VERDA</span><span>LOOP</span><span>HOIST</span><span>MUSE</span><span>ORBIT</span><span>KAIRO</span><span>DUNE&nbsp;LABS</span>
+        </div>
+        <div class="clients__group" aria-hidden="true">
+          <span>FINTRA</span><span>VERDA</span><span>LOOP</span><span>HOIST</span><span>MUSE</span><span>ORBIT</span><span>KAIRO</span><span>DUNE&nbsp;LABS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ПРЕИМУЩЕСТВА ===== -->
+    <section class="section advantages" id="advantages">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Почему выбирают NOTCH</p>
+          <h2 class="section__title">Четыре причины доверить нам продукт</h2>
+        </div>
+
+        <div class="advantages__grid">
+          <div class="advantage-card reveal">
+            <div class="advantage-card__icon"><svg class="icon"><use href="#icon-bolt"/></svg></div>
+            <h3>Скорость без потери качества</h3>
+            <p>Первый кликабельный прототип — на 5-й день после старта. Дальше работаем короткими спринтами с еженедельной демонстрацией.</p>
+          </div>
+          <div class="advantage-card reveal">
+            <div class="advantage-card__icon"><svg class="icon"><use href="#icon-target"/></svg></div>
+            <h3>Решения, а не картинки</h3>
+            <p>Каждый дизайн-выбор опирается на цель бизнеса и поведение пользователей, а не на «нам так больше нравится».</p>
+          </div>
+          <div class="advantage-card reveal">
+            <div class="advantage-card__icon"><svg class="icon"><use href="#icon-layers"/></svg></div>
+            <h3>Полный цикл в одной команде</h3>
+            <p>Исследование, дизайн, разработка и запуск — под одной крышей. Без передачи проекта между разными подрядчиками.</p>
+          </div>
+          <div class="advantage-card reveal">
+            <div class="advantage-card__icon"><svg class="icon"><use href="#icon-eye"/></svg></div>
+            <h3>Прозрачность на каждом шаге</h3>
+            <p>Доступ к доске задач, бюджету и черновикам в реальном времени. Вы всегда знаете, на каком этапе проект.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== УСЛУГИ ===== -->
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Наши услуги</p>
+          <h2 class="section__title">Всё, что нужно цифровому продукту</h2>
+          <p class="section__desc">От первого наброска на бумаге до поддержки продукта после релиза — закрываем весь путь.</p>
+        </div>
+
+        <div class="services__grid">
+          <article class="service-card reveal">
+            <span class="service-card__tag">WEB</span>
+            <div class="service-card__icon"><svg class="icon"><use href="#icon-code"/></svg></div>
+            <h3>Веб-разработка</h3>
+            <p>Сайты и веб-приложения на современном стеке: быстрые, доступные и готовые к росту нагрузки.</p>
+            <ul class="service-card__list">
+              <li>Корпоративные сайты и лендинги</li>
+              <li>Интернет-магазины</li>
+              <li>Веб-сервисы и личные кабинеты</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-card__tag">APP</span>
+            <div class="service-card__icon"><svg class="icon"><use href="#icon-phone"/></svg></div>
+            <h3>Мобильные приложения</h3>
+            <p>Нативные и кроссплатформенные приложения для iOS и Android с акцентом на скорость отклика.</p>
+            <ul class="service-card__list">
+              <li>iOS и Android с нуля</li>
+              <li>MVP для стартапов</li>
+              <li>Развитие существующих приложений</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-card__tag">UX/UI</span>
+            <div class="service-card__icon"><svg class="icon"><use href="#icon-eye"/></svg></div>
+            <h3>UX/UI дизайн</h3>
+            <p>Исследуем пользователей, проектируем интерфейсы и тестируем гипотезы до старта разработки.</p>
+            <ul class="service-card__list">
+              <li>UX-исследования и аналитика</li>
+              <li>Прототипирование</li>
+              <li>Дизайн-системы</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-card__tag">BRAND</span>
+            <div class="service-card__icon"><svg class="icon"><use href="#icon-brand"/></svg></div>
+            <h3>Брендинг и айдентика</h3>
+            <p>Название, логотип, визуальный язык и гайдлайны — фундамент, который держит все точки контакта.</p>
+            <ul class="service-card__list">
+              <li>Нейминг и позиционирование</li>
+              <li>Логотип и айдентика</li>
+              <li>Брендбук</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-card__tag">GROWTH</span>
+            <div class="service-card__icon"><svg class="icon"><use href="#icon-growth"/></svg></div>
+            <h3>Digital-маркетинг</h3>
+            <p>Настраиваем аналитику и каналы привлечения так, чтобы рост можно было измерить в цифрах.</p>
+            <ul class="service-card__list">
+              <li>SEO и контент-стратегия</li>
+              <li>Перформанс-реклама</li>
+              <li>Аналитика и A/B-тесты</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-card__tag">CARE</span>
+            <div class="service-card__icon"><svg class="icon"><use href="#icon-support"/></svg></div>
+            <h3>Поддержка продукта</h3>
+            <p>Развиваем продукт после релиза: новые фичи, мониторинг и техническая поддержка на связи 24/7.</p>
+            <ul class="service-card__list">
+              <li>SLA и мониторинг</li>
+              <li>Постоянная команда разработки</li>
+              <li>Аудит и рефакторинг</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ПОРТФОЛИО ===== -->
+    <section class="section work" id="work">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Портфолио</p>
+          <h2 class="section__title">Проекты, которыми мы гордимся</h2>
+        </div>
+
+        <div class="work__filters reveal" role="tablist" aria-label="Фильтр по категориям">
+          <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Все</button>
+          <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web</button>
+          <button class="filter-btn" data-filter="app" role="tab" aria-selected="false">App</button>
+          <button class="filter-btn" data-filter="brand" role="tab" aria-selected="false">Brand</button>
+        </div>
+
+        <div class="work__grid" id="workGrid">
+
+          <article class="work-card reveal" data-cat="web">
+            <div class="work-card__frame">
+              <img src="assets/thumb-fintra.svg" alt="Проект Fintra — банкинг для фрилансеров" loading="lazy" width="480" height="360">
+            </div>
+            <div class="work-card__meta">
+              <div>
+                <h3>Fintra</h3>
+                <p>Банкинг для фрилансеров · Web-платформа</p>
+              </div>
+              <span class="work-card__link" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"/></svg></span>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="app">
+            <div class="work-card__frame">
+              <img src="assets/thumb-verda.svg" alt="Проект Verda — маркетплейс растений" loading="lazy" width="480" height="360">
+            </div>
+            <div class="work-card__meta">
+              <div>
+                <h3>Verda</h3>
+                <p>Маркетплейс растений · Мобильное приложение</p>
+              </div>
+              <span class="work-card__link" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"/></svg></span>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="app">
+            <div class="work-card__frame">
+              <img src="assets/thumb-loop.svg" alt="Проект Loop — трекер привычек" loading="lazy" width="480" height="360">
+            </div>
+            <div class="work-card__meta">
+              <div>
+                <h3>Loop</h3>
+                <p>Трекер привычек · iOS / Android</p>
+              </div>
+              <span class="work-card__link" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"/></svg></span>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="web">
+            <div class="work-card__frame">
+              <img src="assets/thumb-hoist.svg" alt="Проект Hoist — B2B SaaS платформа" loading="lazy" width="480" height="360">
+            </div>
+            <div class="work-card__meta">
+              <div>
+                <h3>Hoist</h3>
+                <p>B2B SaaS · Личный кабинет</p>
+              </div>
+              <span class="work-card__link" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"/></svg></span>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="brand">
+            <div class="work-card__frame">
+              <img src="assets/thumb-muse.svg" alt="Проект Muse — журнал об искусстве" loading="lazy" width="480" height="360">
+            </div>
+            <div class="work-card__meta">
+              <div>
+                <h3>Muse</h3>
+                <p>Журнал об искусстве · Брендинг</p>
+              </div>
+              <span class="work-card__link" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"/></svg></span>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="app">
+            <div class="work-card__frame">
+              <img src="assets/thumb-orbit.svg" alt="Проект Orbit — CRM для агентств" loading="lazy" width="480" height="360">
+            </div>
+            <div class="work-card__meta">
+              <div>
+                <h3>Orbit</h3>
+                <p>CRM для агентств · Web-приложение</p>
+              </div>
+              <span class="work-card__link" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"/></svg></span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ОТЗЫВЫ ===== -->
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Отзывы клиентов</p>
+          <h2 class="section__title">Что говорят те, кто уже с нами работал</h2>
+        </div>
+
+        <div class="reviews__slider reveal">
+          <div class="reviews__track" id="reviewsTrack">
+            <blockquote class="review-card">
+              <svg class="icon review-card__quote"><use href="#icon-quote"/></svg>
+              <p>«NOTCH перепроектировали наш кабинет за шесть недель — конверсия в оплату выросла на 34%. Отдельное спасибо за то, что не боялись спорить с нами по продукту».</p>
+              <footer>
+                <span class="review-card__name">Марина Соколова</span>
+                <span class="review-card__role">CEO, Hoist</span>
+              </footer>
+            </blockquote>
+            <blockquote class="review-card">
+              <svg class="icon review-card__quote"><use href="#icon-quote"/></svg>
+              <p>«Впервые видим агентство, которое присылает не просто макеты, а рабочую логику: почему так, а не иначе. Приложение Loop собрало первые 10 000 установок за месяц».</p>
+              <footer>
+                <span class="review-card__name">Артём Волков</span>
+                <span class="review-card__role">Основатель, Loop</span>
+              </footer>
+            </blockquote>
+            <blockquote class="review-card">
+              <svg class="icon review-card__quote"><use href="#icon-quote"/></svg>
+              <p>«Команда взяла на себя всё — от нейминга до релиза в сторах. Мы получали еженедельные апдейты и ни разу не пожалели, что выбрали NOTCH».</p>
+              <footer>
+                <span class="review-card__name">Дарья Лебедева</span>
+                <span class="review-card__role">Маркетинг-директор, Verda</span>
+              </footer>
+            </blockquote>
+            <blockquote class="review-card">
+              <svg class="icon review-card__quote"><use href="#icon-quote"/></svg>
+              <p>«Провели редизайн Fintra без единого дня простоя продакшена. Отдельно ценим прозрачную доску задач — всегда знали, что происходит».</p>
+              <footer>
+                <span class="review-card__name">Игорь Панин</span>
+                <span class="review-card__role">CTO, Fintra</span>
+              </footer>
+            </blockquote>
+          </div>
+
+          <div class="reviews__controls">
+            <button class="reviews__arrow" id="reviewPrev" aria-label="Предыдущий отзыв">
+              <svg class="icon"><use href="#icon-arrow"/></svg>
+            </button>
+            <div class="reviews__dots" id="reviewDots"></div>
+            <button class="reviews__arrow reviews__arrow--next" id="reviewNext" aria-label="Следующий отзыв">
+              <svg class="icon"><use href="#icon-arrow"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== О КОМПАНИИ ===== -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__text reveal">
+          <p class="eyebrow">О компании</p>
+          <h2 class="section__title">Агентство, рождённое из одной привычки — вырезать лишнее</h2>
+          <p>NOTCH появился в 2017 году как команда из трёх фрилансеров, которым надоело смотреть на перегруженные интерфейсы и брифы на сорок страниц. Мы решили делать иначе: короткие циклы, честные разговоры о том, что действительно нужно продукту, и готовность отказаться от идеи, даже если она красивая — если она не работает.</p>
+          <p>Сегодня в NOTCH — 34 специалиста в четырёх городах: дизайнеры, разработчики, аналитики и продуктовые стратеги. Мы работаем с фаундерами стартапов и командами крупных компаний, но подход остаётся тем же — оставлять только то, что двигает метрику.</p>
+          <div class="about__values">
+            <div class="about__value">
+              <svg class="icon"><use href="#icon-check"/></svg>
+              <span>Прямая коммуникация без посредников</span>
+            </div>
+            <div class="about__value">
+              <svg class="icon"><use href="#icon-check"/></svg>
+              <span>Решения на основе данных, а не вкуса</span>
+            </div>
+            <div class="about__value">
+              <svg class="icon"><use href="#icon-check"/></svg>
+              <span>Ответственность за результат после релиза</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about__stats reveal">
+          <div class="stat-block">
+            <span class="stat-block__num" data-count="2017">0</span>
+            <span class="stat-block__label">год основания</span>
+          </div>
+          <div class="stat-block">
+            <span class="stat-block__num" data-count="34">0</span>
+            <span class="stat-block__label">человека в команде</span>
+          </div>
+          <div class="stat-block">
+            <span class="stat-block__num" data-count="120">0</span><span class="stat-block__suffix">+</span>
+            <span class="stat-block__label">завершённых проектов</span>
+          </div>
+          <div class="stat-block">
+            <span class="stat-block__num" data-count="4">0</span>
+            <span class="stat-block__label">города присутствия</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== КОНТАКТЫ / ФОРМА ===== -->
+    <section class="section contact" id="contact">
+      <div class="container contact__grid">
+        <div class="contact__intro reveal">
+          <p class="eyebrow">Свяжитесь с нами</p>
+          <h2 class="section__title">Расскажите о проекте — ответим в течение рабочего дня</h2>
+          <p class="section__desc">Опишите задачу в двух словах, а детали обсудим на коротком созвоне. Никаких обязательств на первом разговоре.</p>
+
+          <ul class="contact__info">
+            <li><svg class="icon"><use href="#icon-mail"/></svg> hello@notch.agency</li>
+            <li><svg class="icon"><use href="#icon-phone"/></svg> +7 (999) 123-45-67</li>
+            <li><svg class="icon"><use href="#icon-pin"/></svg> Москва, ул. Дизайнеров, 12</li>
+          </ul>
+        </div>
+
+        <form class="contact__form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="name">Имя</label>
+              <input type="text" id="name" name="name" placeholder="Как к вам обращаться" autocomplete="name">
+              <span class="form-error" id="nameError"></span>
+            </div>
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email">
+              <span class="form-error" id="emailError"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="phone">Телефон <span class="form-optional">(необязательно)</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+              <span class="form-error" id="phoneError"></span>
+            </div>
+            <div class="form-field">
+              <label for="budget">Бюджет проекта</label>
+              <select id="budget" name="budget">
+                <option value="" disabled selected>Выберите диапазон</option>
+                <option value="lt300">до 300 000 ₽</option>
+                <option value="300-800">300 000 – 800 000 ₽</option>
+                <option value="800-2000">800 000 – 2 000 000 ₽</option>
+                <option value="gt2000">от 2 000 000 ₽</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="message">Сообщение</label>
+            <textarea id="message" name="message" rows="4" placeholder="Коротко опишите задачу и сроки"></textarea>
+            <span class="form-error" id="messageError"></span>
+          </div>
+
+          <label class="form-checkbox">
+            <input type="checkbox" id="agree" name="agree">
+            <span class="form-checkbox__box"><svg class="icon"><use href="#icon-check"/></svg></span>
+            <span>Согласен на обработку персональных данных</span>
+          </label>
+          <span class="form-error" id="agreeError"></span>
+
+          <button type="submit" class="btn btn--primary btn--full" id="submitBtn">
+            <span class="btn__label">Отправить заявку</span>
+            <svg class="icon"><use href="#icon-arrow"/></svg>
+          </button>
+
+          <div class="form-success" id="formSuccess" role="status">
+            <svg class="icon"><use href="#icon-check"/></svg>
+            Заявка отправлена! Мы свяжемся с вами в течение рабочего дня.
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== ПОДВАЛ ===== -->
+  <footer class="footer">
+    <div class="container footer__top">
+      <div class="footer__brand">
+        <a href="#top" class="logo">
+          <span class="logo__mark" aria-hidden="true"></span>
+          <span class="logo__word">NOTCH</span>
+        </a>
+        <p>Цифровое агентство полного цикла. Проектируем сайты, приложения и бренды, убирая всё лишнее.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Telegram"><svg class="icon"><use href="#icon-tg"/></svg></a>
+          <a href="#" aria-label="Behance"><svg class="icon"><use href="#icon-behance"/></svg></a>
+          <a href="#" aria-label="Dribbble"><svg class="icon"><use href="#icon-dribbble"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg class="icon"><use href="#icon-insta"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Навигация</h4>
+        <a href="#advantages">Преимущества</a>
+        <a href="#services">Услуги</a>
+        <a href="#work">Работы</a>
+        <a href="#about">О нас</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Услуги</h4>
+        <a href="#services">Веб-разработка</a>
+        <a href="#services">Мобильные приложения</a>
+        <a href="#services">UX/UI дизайн</a>
+        <a href="#services">Брендинг</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Контакты</h4>
+        <a href="mailto:hello@notch.agency">hello@notch.agency</a>
+        <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+        <span>Москва, ул. Дизайнеров, 12</span>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> NOTCH. Все права защищены.</p>
+      <button class="to-top" id="toTop" aria-label="Наверх">
+        <svg class="icon"><use href="#icon-arrow"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
